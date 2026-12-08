@@ -1,18 +1,16 @@
-import { PineconeClient } from '@pinecone-database/pinecone';
+import { Pinecone } from '@pinecone-database/pinecone';
 
 import { logger as customLogger } from '../../utils/pinoLogger';
 import { config } from '../../config';
 
 const log = customLogger(__filename);
 
-export let pineconeClient: PineconeClient | null = null;
+export let pineconeClient: Pinecone | null = null;
 export let pinecone: any;
 
 export const initPinecone = async () => {
   try {
-    pineconeClient = new PineconeClient();
-    await pineconeClient.init({
-      environment: config.PINECONE_ENVIRONMENT,
+    pineconeClient = new Pinecone({
       apiKey: config.PINECONE_API_KEY,
     });
     log.info({
@@ -31,5 +29,5 @@ export const initPinecone = async () => {
 
 (async () => {
   await initPinecone();
-  pinecone = pineconeClient.Index(config.PINECONE_INDEX_NAME);
+  pinecone = pineconeClient.index(config.PINECONE_INDEX_NAME);
 })();

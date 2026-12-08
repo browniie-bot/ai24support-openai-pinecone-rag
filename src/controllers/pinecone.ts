@@ -1,4 +1,4 @@
-import { QueryRequest } from '@pinecone-database/pinecone';
+import { QueryOptions } from '@pinecone-database/pinecone';
 import { pinecone } from '../services/pinecone';
 import { logger as customLogger } from '../utils/pinoLogger';
 import { config } from '../config';
@@ -46,7 +46,7 @@ export const getTopRelevantDocsByVector = async (
   similarityScoreLimitOverride?: number,
 ): Promise<RelevantMatchesWithVectorType> => {
   try {
-    const queryRequest: QueryRequest = {
+    const queryRequest: QueryOptions = {
       vector,
       topK: config.TOP_K,
       includeMetadata: true,
@@ -54,7 +54,7 @@ export const getTopRelevantDocsByVector = async (
       filter,
     };
 
-    const { matches } = await pinecone.query({ queryRequest });
+    const { matches } = await pinecone.query(queryRequest);
     const relevantMatches = [];
     const minScore = similarityScoreLimitOverride ? similarityScoreLimitOverride : config.SIMILARITY_SEARCH_LIMIT;
     for (const match of matches) {
@@ -85,7 +85,7 @@ export const getContextsAndHandoverTriggersByVector = async (
   handoverSimilaritySearchLimit = 0.9,
 ): Promise<RelevantKbAndHandoverMatchesWithVectorType> => {
   try {
-    const queryRequest: QueryRequest = {
+    const queryRequest: QueryOptions = {
       vector,
       topK: config.TOP_K * 2,
       includeMetadata: true,
@@ -93,7 +93,7 @@ export const getContextsAndHandoverTriggersByVector = async (
       filter: { customer: { $eq: 'demo' } },
     };
 
-    const { matches } = await pinecone.query({ queryRequest });
+    const { matches } = await pinecone.query(queryRequest);
     const relevantMatchesHandoverContexts = matches
       .filter(
         (match: PineconeMatchType) =>
