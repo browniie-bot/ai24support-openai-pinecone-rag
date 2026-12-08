@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@hapi/joi": "^17.1.1",
-    "@pinecone-database/pinecone": "^0.1.6",
+    "@pinecone-database/pinecone": "^9.2.0",
     "@types/morgan": "^1.9.4",
     "axios": "^0.27.2",
     "dotenv": "^16.0.1",
@@ -63,6 +63,6 @@
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": "18.x"
+    "node": ">=22.0.0"
   }
 }
